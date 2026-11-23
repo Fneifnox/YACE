@@ -1,7 +1,6 @@
 package net.fneifnox.yace.abstractControllerBuilder.field.number;
 
 import dev.isxander.yacl3.api.Option;
-import dev.isxander.yacl3.api.utils.Dimension;
 import net.fneifnox.yace.abstractControllerBuilder.field.AbstractYaceFieldControllerBuilder;
 import net.fneifnox.yace.controller.YaceControllerData;
 
@@ -34,16 +33,5 @@ public abstract class AbstractYaceNumberFieldControllerBuilder<T, B extends Abst
         this.adjustableByScrolling = true;
         this.stepSize = stepSize;
         return self();
-    }
-
-    public static boolean isHoveredOverSlider(double mouseX, double mouseY, Dimension<?> dimension, float sliderWidthPercent, int sliderHeight) {
-        int dynamicWidth = Math.round(dimension.width().intValue() * sliderWidthPercent);
-
-        int paddingRight = (int) (dimension.width().intValue() * 0.0025f);
-
-        int x = dimension.x().intValue() + dimension.width().intValue() - dynamicWidth - paddingRight;
-        int y = dimension.y().intValue() + (dimension.height().intValue() - sliderHeight) / 2;
-
-        return mouseX >= x && mouseX <= x + dynamicWidth && mouseY >= y && mouseY <= y + sliderHeight;
     }
 }
