@@ -20,7 +20,7 @@ public abstract class AbstractYaceNumberSliderControllerBuilder<T, B extends Abs
     @Override
     protected YaceControllerData createCustomControllerData() {
         return new YaceControllerData(
-                itemIcon, entityIcon, isBabyEntityIcon, statusEffectIcon, identifierIcon, pxWidth, pxHeight, textureOffsetX, textureOffsetY, false,
+                itemIcon, entityIcon, isBabyEntityIcon, statusEffectIcon, identifierIcon, pxWidth, pxHeight, textureOffsetX, textureOffsetY, excludedFromSearch, alwaysIncludedInSearch,false,
                 adjustableByScrolling, stepSize, new AtomicBoolean(false)
         );
     }

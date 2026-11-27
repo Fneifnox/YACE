@@ -1,5 +1,6 @@
 package net.fneifnox.yace.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.isxander.yacl3.api.Controller;
@@ -85,5 +86,18 @@ public abstract class ControllerWidgetMixin {
             }
         }
         return original.call(graphics, textRenderer, text, x, y, color, shadow);
+    }
+
+    @ModifyReturnValue(method = "matchesSearch", at = @At("RETURN"))
+    private boolean modifySearchVisibility(boolean original) {
+        if (this.control instanceof WidgetIconRenderer widgetIconRenderer) {
+            if (widgetIconRenderer.data().excludedFromSearch()) {
+                return false;
+            }
+            if (widgetIconRenderer.data().alwaysIncludedInSearch()) {
+                return true;
+            }
+        }
+        return original;
     }
 }

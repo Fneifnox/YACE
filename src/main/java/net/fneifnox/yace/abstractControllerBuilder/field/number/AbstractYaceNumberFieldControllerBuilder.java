@@ -19,7 +19,7 @@ public abstract class AbstractYaceNumberFieldControllerBuilder<T, B extends Abst
     @Override
     protected YaceControllerData createCustomControllerData() {
         return new YaceControllerData(
-                itemIcon, entityIcon, isBabyEntityIcon, statusEffectIcon, identifierIcon, pxWidth, pxHeight, textureOffsetX, textureOffsetY, centeredWithoutName,
+                itemIcon, entityIcon, isBabyEntityIcon, statusEffectIcon, identifierIcon, pxWidth, pxHeight, textureOffsetX, textureOffsetY, excludedFromSearch, alwaysIncludedInSearch, centeredWithoutName,
                 adjustableByScrolling, stepSize, new AtomicBoolean(false)
         );
     }

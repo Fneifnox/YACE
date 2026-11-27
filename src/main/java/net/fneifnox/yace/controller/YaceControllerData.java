@@ -19,6 +19,8 @@ public record YaceControllerData(
         int pxHeight,
         int textureOffsetX,
         int textureOffsetY,
+        boolean excludedFromSearch,
+        boolean alwaysIncludedInSearch,
         boolean centeredWithoutName,
         boolean adjustableByScrolling,
         double stepSize,

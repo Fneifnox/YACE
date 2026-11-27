@@ -3,11 +3,11 @@
   "package": "net.fneifnox.yace.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "ControllerWidgetMixin",
+    "StringControllerElementMixin",
     "accessor.AbstractWidgetAccessor",
     "accessor.ControllerWidgetAccessor",
-    "ControllerWidgetMixin",
-    "accessor.StringControllerElementAccessor",
-    "StringControllerElementMixin"
+    "accessor.StringControllerElementAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -16,7 +16,9 @@
     "requireAnnotations": true
   },
   "client": [
+    "GroupSeparatorEntryMixin",
     "LegacySelectionListMixin",
-    "OptionListWidgetMixin"
-	]
+    "OptionListWidgetMixin",
+    "accessor.GroupSeparatorEntryAccessor"
+  ]
 }

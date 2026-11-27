@@ -26,6 +26,8 @@ public abstract class AbstractYaceControllerBuilder<T, B extends AbstractYaceCon
     protected int pxHeight = 16;
     protected int textureOffsetX = 0;
     protected int textureOffsetY = 0;
+    protected boolean excludedFromSearch;
+    protected boolean alwaysIncludedInSearch;
 
     protected Function<T, Text> formatter = val -> Text.literal(String.valueOf(val));
 
@@ -35,7 +37,7 @@ public abstract class AbstractYaceControllerBuilder<T, B extends AbstractYaceCon
 
     protected YaceControllerData createCustomControllerData() {
         return new YaceControllerData(
-                itemIcon, entityIcon, isBabyEntityIcon, statusEffectIcon, identifierIcon, pxWidth, pxHeight, textureOffsetX, textureOffsetY, false,
+                itemIcon, entityIcon, isBabyEntityIcon, statusEffectIcon, identifierIcon, pxWidth, pxHeight, textureOffsetX, textureOffsetY, excludedFromSearch, alwaysIncludedInSearch, false,
                 false, 0.0, new AtomicBoolean(false)
         );
     }
@@ -44,7 +46,6 @@ public abstract class AbstractYaceControllerBuilder<T, B extends AbstractYaceCon
     protected B self() {
         return (B) this;
     }
-
 
     public B icon(ItemStack itemIcon) {
         this.itemIcon = itemIcon;
@@ -107,6 +108,16 @@ public abstract class AbstractYaceControllerBuilder<T, B extends AbstractYaceCon
         this.pxHeight = pxHeight;
         this.textureOffsetX = textureOffsetX;
         this.textureOffsetY = textureOffsetY;
+        return self();
+    }
+
+    public B excludedFromSearch() {
+        this.excludedFromSearch = true;
+        return self();
+    }
+
+    public B alwaysIncludedInSearch() {
+        this.alwaysIncludedInSearch = true;
         return self();
     }
 }

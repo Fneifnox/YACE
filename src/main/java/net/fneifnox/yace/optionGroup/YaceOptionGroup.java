@@ -11,13 +11,14 @@ import net.minecraft.util.Identifier;
 public interface YaceOptionGroup extends OptionGroup {
     ItemStack itemIcon();
     EntityType<? extends LivingEntity> entityIcon();
-    boolean isBabyEntityIcon();
+    Boolean isBabyEntityIcon();
     RegistryEntry<StatusEffect> statusEffectIcon();
     Identifier identifierIcon();
     Integer pxWidth();
     Integer pxHeight();
     Integer textureOffsetX();
     Integer textureOffsetY();
+    Boolean keepCollapseOnSearch();
 
     static Builder createBuilder() {
         return new YaceOptionGroupImpl.Builder();
@@ -37,6 +38,8 @@ public interface YaceOptionGroup extends OptionGroup {
 
         Builder icon(Identifier identifierIcon);
         Builder icon(Identifier identifierIcon, int pxWidth, int pxHeight, int textureOffsetX, int textureOffsetY);
+
+        Builder keepCollapseOnSearch();
 
         @Override
         YaceOptionGroup build();

@@ -16,7 +16,7 @@ public abstract class AbstractYaceCyclingControllerBuilder<T, B extends Abstract
     @Override
     protected YaceControllerData createCustomControllerData() {
         return new YaceControllerData(
-                itemIcon, entityIcon, isBabyEntityIcon, statusEffectIcon, identifierIcon, pxWidth, pxHeight, textureOffsetX, textureOffsetY, centeredWithoutName,
+                itemIcon, entityIcon, isBabyEntityIcon, statusEffectIcon, identifierIcon, pxWidth, pxHeight, textureOffsetX, textureOffsetY, excludedFromSearch, alwaysIncludedInSearch, centeredWithoutName,
                 false, 0.0, new AtomicBoolean(false)
         );
     }

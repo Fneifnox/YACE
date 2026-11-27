@@ -27,8 +27,9 @@ public class YaceOptionGroupImpl implements YaceOptionGroup {
     private final int pxHeight;
     private final int textureOffsetX;
     private final int textureOffsetY;
+    private final boolean keepCollapseOnSearch;
 
-    public YaceOptionGroupImpl(OptionGroup delegate, ItemStack itemIcon, EntityType<? extends LivingEntity> entityIcon, boolean isBabyEntityIcon, RegistryEntry<StatusEffect> statusEffectIcon, Identifier identifierIcon, int pxWidth, int pxHeight, int textureOffsetX, int textureOffsetY) {
+    public YaceOptionGroupImpl(OptionGroup delegate, ItemStack itemIcon, EntityType<? extends LivingEntity> entityIcon, boolean isBabyEntityIcon, RegistryEntry<StatusEffect> statusEffectIcon, Identifier identifierIcon, int pxWidth, int pxHeight, int textureOffsetX, int textureOffsetY, boolean keepCollapseOnSearch) {
         this.delegate = delegate;
         this.itemIcon = itemIcon;
         this.entityIcon = entityIcon;
@@ -39,6 +40,7 @@ public class YaceOptionGroupImpl implements YaceOptionGroup {
         this.pxHeight = pxHeight;
         this.textureOffsetX = textureOffsetX;
         this.textureOffsetY = textureOffsetY;
+        this.keepCollapseOnSearch = keepCollapseOnSearch;
     }
 
     @Override
@@ -52,7 +54,7 @@ public class YaceOptionGroupImpl implements YaceOptionGroup {
     }
 
     @Override
-    public boolean isBabyEntityIcon() {
+    public Boolean isBabyEntityIcon() {
         return isBabyEntityIcon;
     }
 
@@ -84,6 +86,11 @@ public class YaceOptionGroupImpl implements YaceOptionGroup {
     @Override
     public Integer textureOffsetY() {
         return textureOffsetY;
+    }
+
+    @Override
+    public Boolean keepCollapseOnSearch() {
+        return keepCollapseOnSearch;
     }
 
     @Override
@@ -129,6 +136,7 @@ public class YaceOptionGroupImpl implements YaceOptionGroup {
         private int pxHeight = 16;
         private int textureOffsetX = 0;
         private int textureOffsetY = 0;
+        private boolean keepCollapseOnSearch = false;
 
         @Override
         public Builder name(@NotNull Text name) {
@@ -234,8 +242,14 @@ public class YaceOptionGroupImpl implements YaceOptionGroup {
         }
 
         @Override
+        public Builder keepCollapseOnSearch() {
+            this.keepCollapseOnSearch = true;
+            return this;
+        }
+
+        @Override
         public YaceOptionGroup build() {
-            return new YaceOptionGroupImpl(yaclBuilder.build(), itemIcon, entityIcon, isBabyEntityIcon, statusEffectIcon, identifierIcon, pxWidth, pxHeight, textureOffsetX, textureOffsetY);
+            return new YaceOptionGroupImpl(yaclBuilder.build(), itemIcon, entityIcon, isBabyEntityIcon, statusEffectIcon, identifierIcon, pxWidth, pxHeight, textureOffsetX, textureOffsetY, keepCollapseOnSearch);
         }
     }
 }
